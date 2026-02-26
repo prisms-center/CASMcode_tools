@@ -13,7 +13,9 @@ import libcasm.configuration as casmconfig
 import libcasm.xtal as xtal
 
 
-def make_ase_atoms(casm_structure: xtal.Structure) -> ase.Atoms:
+def make_ase_atoms(
+    casm_structure: xtal.Structure, exclude: list[str] = ["VA", "Va", "va"]
+) -> ase.Atoms:
     """Given a CASM Structure, convert it to an ASE Atoms
 
     .. attention::
@@ -33,6 +35,8 @@ def make_ase_atoms(casm_structure: xtal.Structure) -> ase.Atoms:
     Parameters
     ----------
     casm_structure : libcasm.xtal.Structure
+    exclude : list[str]
+        Species to exclude from the ASE Atoms.
 
     Returns
     -------
@@ -45,8 +49,14 @@ def make_ase_atoms(casm_structure: xtal.Structure) -> ase.Atoms:
             "to_ase_atoms"
         )
 
-    symbols = casm_structure.atom_type()
-    positions = casm_structure.atom_coordinate_cart().transpose()
+    initial_symbols = casm_structure.atom_type()
+    initial_positions = casm_structure.atom_coordinate_cart().transpose()
+    symbols = []
+    positions = []
+    for index, symbol in enumerate(initial_symbols):
+        if symbol not in exclude:
+            symbols.append(symbol)
+            positions.append(initial_positions[index])
     cell = casm_structure.lattice().column_vector_matrix().transpose()
 
     return ase.Atoms(
