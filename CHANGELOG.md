@@ -5,6 +5,12 @@ All notable changes to `casm-tools` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- Exclude species from `casm.tools.shared.ase_utils.make_ase_atoms`.
+  Vacancies are excluded by default.
 
 ## [2.0a2] - 2024-08-07
 
