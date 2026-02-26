@@ -410,7 +410,7 @@ class AseVaspTool:
             )
 
             species_settings = json_io.read_optional(
-                path=self.calctype_settings_dir / "species.json"
+                path=self.calctype_settings_dir / "species.json", default={}
             )
 
             incar_path = calctype_settings_dir / "INCAR"
